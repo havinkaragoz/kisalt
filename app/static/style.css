@@ -1,0 +1,64 @@
+:root {
+  --bs-body-bg: #f1f5f3;
+  --bs-body-color: #12261f;
+  --bs-border-color: #c9d6d0;
+  --bs-secondary-color: #50645c;
+  --green: #0b5d44;
+  --green-dark: #084634;
+  --yellow: #ffd84d;
+}
+
+.brand {
+  color: var(--green);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+h1, h1.display-5 { font-weight: 800; letter-spacing: -0.03em; }
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.btn-main {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--green);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--green-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--green-dark);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--green);
+  font-weight: 600;
+}
+
+.btn-text { color: var(--green); font-weight: 600; padding: 0; }
+
+.form-control, .form-control:focus { background: #fff; }
+.form-control:focus { border-color: var(--green); box-shadow: 0 0 0 0.2rem rgb(11 93 68 / 20%); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+/* Uzun adresin kısa koda dönüşmesini gösteren örnek */
+.example-long { color: var(--bs-secondary-color); overflow-wrap: anywhere; }
+.short {
+  background: var(--yellow);
+  border-radius: 0.35rem;
+  color: #12261f;
+  display: inline-block;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  padding: 0.15rem 0.5rem;
+  text-decoration: none;
+}
+
+.link-row { border-top: 1px solid var(--bs-border-color); padding: 1rem 0; }
+.link-row:first-child { border-top: 0; }
+.shrink { min-width: 0; }
+.target { color: var(--bs-secondary-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clicks { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.message { min-height: 1.5rem; }

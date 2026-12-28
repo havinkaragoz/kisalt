@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kısalt: giriş</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/login.js" type="module"></script>
+</head>
+<body>
+  <main class="container py-4 py-lg-5">
+    <a class="brand" href="/">Kısalt</a>
+    <div class="row g-4 g-lg-5 mt-1 align-items-center">
+      <section class="col-lg-7">
+        <h1 class="display-5">Uzun linki kısalt, kaç kez açıldığını gör.</h1>
+        <p class="example-long mt-4 mb-2">https://www.universite.edu.tr/duyurular/2026/final-programi?id=48213</p>
+        <p><span class="short">kisalt/aB3xK9p</span></p>
+      </section>
+      <section class="col-lg-5">
+        <form class="panel" id="form" method="post">
+          <h2 class="h4 mb-3" id="title">Giriş yap</h2>
+          <label class="form-label" for="username">Kullanıcı adı</label>
+          <input class="form-control mb-1" id="username" name="username" autocomplete="username"
+                 autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30"
+                 pattern="[A-Za-z0-9_]+" aria-describedby="username-help">
+          <p class="form-text mb-3" id="username-help">3-30 karakter: İngilizce harf, rakam ve alt çizgi.</p>
+          <label class="form-label" for="password">Şifre</label>
+          <input class="form-control mb-1" id="password" name="password" type="password"
+                 autocomplete="current-password" required minlength="8" maxlength="128"
+                 aria-describedby="password-help">
+          <p class="form-text mb-3" id="password-help">En az 8 karakter.</p>
+          <p class="message text-danger mb-2" id="message" role="alert"></p>
+          <button class="btn btn-main w-100" id="submit" type="submit">Giriş yap</button>
+          <p class="mt-3 mb-0">
+            <span id="switch-text">Hesabın yok mu?</span>
+            <button class="btn btn-text align-baseline" id="switch" type="button">Kayıt ol</button>
+          </p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

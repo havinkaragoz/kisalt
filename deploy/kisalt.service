@@ -1,0 +1,19 @@
+# Kopyalanacağı yer: /etc/systemd/system/kisalt.service
+[Unit]
+Description=Kisalt link kisaltma servisi
+After=network.target
+
+[Service]
+User=kisalt
+WorkingDirectory=/opt/kisalt
+# Cache bellekte olduğu için worker sayısı 1 kalmalı.
+ExecStart=/opt/kisalt/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-server-header
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/kisalt
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
