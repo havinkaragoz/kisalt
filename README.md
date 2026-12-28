@@ -38,30 +38,29 @@ venv\Scripts\python -m pip_audit -r requirements.txt
 
 OWASP ZAP çıktıları `rapor/` klasöründedir.
 
-## Sunucuya kurulum (Ubuntu)
+## Sunucuya kurulum
 
-Sunucunun Python sürümü lokaldekiyle uyumlu olmalıdır (testler 3.13 ile yapıldı).
+Ubuntu 24.04 veya yenisi ve `sudo` yetkisi gerekir.
 
 ```
-sudo apt install git python3-venv nginx certbot python3-certbot-nginx
-sudo useradd --system --home /opt/kisalt kisalt
-sudo git clone https://github.com/havinkaragoz/kisalt.git /opt/kisalt
-cd /opt/kisalt
-sudo python3 -m venv venv
-sudo venv/bin/pip install -r requirements.txt
-sudo cp .env.example .env
-sudo nano .env
-sudo chown -R kisalt:kisalt /opt/kisalt
-sudo chmod 600 .env
-sudo cp deploy/kisalt.service /etc/systemd/system/
-sudo systemctl enable --now kisalt
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/kisalt
-sudo nano /etc/nginx/sites-available/kisalt
-sudo ln -s /etc/nginx/sites-available/kisalt /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d ALANADINIZ
+sudo apt update && sudo apt install -y git
+git clone https://github.com/havinkaragoz/kisalt.git
+cd kisalt
+sudo bash deploy/kur.sh SUNUCU_ADRESI
 ```
 
-- `.env` içinde yeni bir `SECRET_KEY`, `BASE_URL=https://ALANADINIZ` ve `PRODUCTION=true` olmalıdır.
-- `deploy/nginx.conf` içindeki `ALANADINIZ` değiştirilmelidir.
-- Giriş, HTTPS açıldıktan sonra çalışır; çerez HTTP üzerinden gönderilmez.
+`SUNUCU_ADRESI` yerine alan adı veya IP adresi yazılır:
+
+- **Alan adı** (`ornek.com`): HTTPS de kurulur. Alan adı önceden sunucunun IP adresine yönlendirilmiş olmalıdır.
+- **IP adresi** (`203.0.113.10`): site HTTP ile açılır. Şifreler ağda şifrelenmeden gider, bu yüzden yalnızca deneme için uygundur.
+
+Sunucunun 80 ve 443 portları dışarıya açık olmalıdır.
+
+Güncelleme için `kisalt` klasöründe şunlar çalıştırılır; hesaplar ve linkler korunur:
+
+```
+git pull
+sudo bash deploy/kur.sh SUNUCU_ADRESI
+```
+
+Sorun çıkarsa loglar: `sudo journalctl -u kisalt -n 50`

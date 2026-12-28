@@ -1,4 +1,4 @@
-# Kopyalanacağı yer: /etc/systemd/system/kisalt.service
+# deploy/kur.sh bu dosyayı /etc/systemd/system/kisalt.service olarak kopyalar.
 [Unit]
 Description=Kisalt link kisaltma servisi
 After=network.target
@@ -6,13 +6,15 @@ After=network.target
 [Service]
 User=kisalt
 WorkingDirectory=/opt/kisalt
+# Veritabanı /var/lib/kisalt içinde durur. Servis yalnızca oraya yazabilir.
+StateDirectory=kisalt
+StateDirectoryMode=0700
 # Cache bellekte olduğu için worker sayısı 1 kalmalı.
 ExecStart=/opt/kisalt/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-server-header
 Restart=on-failure
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
-ReadWritePaths=/opt/kisalt
 ProtectHome=true
 
 [Install]

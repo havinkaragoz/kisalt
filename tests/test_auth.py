@@ -2,6 +2,7 @@ import jwt
 import pytest
 from sqlalchemy import select
 
+from app.config import settings
 from app.database import SessionLocal
 from app.models import User
 from tests.conftest import account
@@ -84,3 +85,11 @@ def test_cross_site_form_cannot_post(user, content_type):
         headers={"Content-Type": content_type},
     )
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize("base_url, https", [("https://kisalt.test", True), ("http://10.0.0.5", False)])
+def test_https_site_protects_cookie(client, monkeypatch, base_url, https):
+    monkeypatch.setattr(settings, "base_url", base_url)
+    response = client.post("/api/register", json=account("ayse"))
+    assert ("secure" in response.headers["set-cookie"].lower()) is https
+    assert ("strict-transport-security" in response.headers) is https

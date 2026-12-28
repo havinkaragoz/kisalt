@@ -50,13 +50,13 @@ def start_session(response: Response, user: User) -> None:
         max_age=int(lifetime.total_seconds()),
         httponly=True,  # JavaScript okuyamaz
         samesite="lax",  # başka siteden gelen POST isteklerine eklenmez
-        secure=settings.production,
+        secure=settings.https,
     )
 
 
 def end_session(response: Response) -> None:
     response.delete_cookie(
-        COOKIE_NAME, httponly=True, samesite="lax", secure=settings.production
+        COOKIE_NAME, httponly=True, samesite="lax", secure=settings.https
     )
 
 
@@ -107,5 +107,5 @@ def add_security_headers(path: str, response: Response) -> None:
     headers["Cross-Origin-Resource-Policy"] = "same-origin"
     if not path.startswith("/static/"):
         headers["Cache-Control"] = "no-store"
-    if settings.production:
+    if settings.https:
         headers["Strict-Transport-Security"] = "max-age=31536000"
